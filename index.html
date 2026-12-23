@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Alexander Adams — Mechanical Engineering &amp; Applied Mathematics</title>
 <meta name="description" content="Alex Adams, University of Pittsburgh. Research in computational mechanics and materials, quantitative trading systems, and software.">
 <link rel="canonical" href="https://aadams2006.github.io/">
@@ -39,8 +41,8 @@ figure{min-width:0}
 #plot{width:100%;display:block;overflow:visible}
 figcaption{margin:0 5%;border-top:1px solid var(--line);padding-top:12px;gap:10px}
 .switch{gap:6px}
-.switch button,.close{border:1px solid var(--line);width:36px;height:34px;font:20px Arial}
-.switch button:hover,.close:hover{border-color:var(--red)}
+.switch button{border:1px solid var(--line);width:36px;height:34px;font:20px Arial}
+.switch button:hover{border-color:var(--red)}
 section{border-top:1.5px solid;padding:35px 0 70px;scroll-margin-top:10px}
 h2{font-size:46px;line-height:1.1;letter-spacing:-.045em}
 h2 .num{vertical-align:top;display:inline-block;margin:5px 15px 0 0}
@@ -68,11 +70,6 @@ section>h2{margin-bottom:28px}
 .paper h3{margin:8px 0}
 #contact p{max-width:550px}
 footer{padding:20px 0 40px;border-top:1px solid}
-dialog{background:var(--paper);color:inherit;width:min(820px,96%);border:1px solid;padding:32px}
-dialog::backdrop{background:#15171299}
-dialog h2{font-size:34px;margin-bottom:10px}
-dialog h3{font-size:22px;border-bottom:1px solid;margin:16px 0 6px}
-dialog p{font-size:14px;margin:5px 0}
 .skip{position:absolute;top:-200px}.skip:focus{top:5px;background:white}
 @media(max-width:950px){
 .hero{grid-template-columns:48% 52%}.intro{font-size:16px}nav{gap:16px}
@@ -88,17 +85,16 @@ h2{font-size:37px}section{padding:25px 0 45px}.filters{font-size:12px;gap:2px}.f
 summary{grid-template-columns:60px 1fr 20px;gap:4px 12px}summary svg{width:60px;grid-row:1/3}
 summary:after{grid-column:3;grid-row:1/3}.type{font-size:10px;grid-column:2}summary time{display:none}strong,h3{font-size:22px}
 .more{margin:0 0 22px}.job{display:block}.job h3{margin:6px 0}.job p{font-size:15px}
-footer{font-size:11px}dialog{padding:18px}
+footer{font-size:11px}
 }
-@media(max-width:540px){nav{font-size:12px;gap:9px;justify-content:end}header{gap:8px}.logo svg{width:36px}nav a[href="#contact"]{display:none}summary span{min-width:0;overflow-wrap:anywhere}.filters button{font-size:11px;padding:7px 4px}.meta{font-size:11px}dialog{overflow-wrap:anywhere}}
-@media print{dialog{line-height:1.25}dialog h3{margin-top:9px}dialog .bar{display:none}body:has(dialog[open])>*:not(dialog){display:none}dialog[open]{position:static;max-height:none;width:100%;padding:0;border:none;overflow:visible}dialog button{display:none}dialog p{font-size:10pt}dialog::backdrop{background:white}}
+@media(max-width:540px){nav{font-size:12px;gap:9px;justify-content:end}header{gap:8px}.logo svg{width:36px}nav a[href="#contact"]{display:none}summary span{min-width:0;overflow-wrap:anywhere}.filters button{font-size:11px;padding:7px 4px}.meta{font-size:11px}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <a class="logo" href="#top" aria-label="Alex Adams home"><svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M2 36 21 5l18 31H2M24 36 43 5l18 31H24"/><path d="M4 26h55" stroke="#d94c1a" stroke-width="2"/></svg></a>
-<nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#contact">Contact</a><button class="resume" onclick="document.querySelector('dialog').showModal()">Résumé ↗</button></nav>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#contact">Contact</a><a class="resume" href="/resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in new tab)">Résumé ↗</a></nav>
 </header>
 <main id="main">
 <div class="hero" id="about">
@@ -242,27 +238,6 @@ footer{font-size:11px}dialog{padding:18px}
 <div class="links"><a href="mailto:asa298@pitt.edu">asa298@pitt.edu</a><a href="https://github.com/aadams2006">GitHub</a><a href="https://www.linkedin.com/in/alexsadams">LinkedIn</a></div></section>
 </main>
 <footer><span>© 2026 Alexander Adams</span><a href="#top">Back to top ↑</a></footer>
-<dialog aria-label="Résumé">
-<div class="bar"><button class="resume" onclick="window.print()">Print / Save PDF</button><button class="close" aria-label="Close résumé" onclick="this.closest('dialog').close()">×</button></div>
-<h2>Alexander Adams</h2>
-<p>asa298@pitt.edu · github.com/aadams2006 · linkedin.com/in/alexsadams</p>
-<h3>Education</h3><p><b>University of Pittsburgh</b> · Expected spring 2028<br>BS Mechanical Engineering · BS Applied Mathematics · Physics minor</p>
-<h3>Experience</h3>
-<p><b>Carnegie Mellon University</b> · Undergraduate researcher · Aug 2025 – Present<br>I use electron microscopy and graph learning to study local structure in ferroelectric materials.</p>
-<p><b>University of Pittsburgh</b> · Undergraduate researcher · Aug 2025 – Present<br>I make polymer films by dip coating and test how well models predict thickness under new process conditions.</p>
-<p><b>New Jersey Institute of Technology</b> · Machine learning intern · Summer 2026<br>I modeled lattice stiffness from geometry and built an interactive tool for exploring model predictions.</p>
-<p><b>Limex</b> · Quantitative trading intern · Aug – Sep 2025<br>I wrote asynchronous Python systems to test strategies and track trades in a simulated market.</p>
-<p><b>North Dakota State University</b> · Research intern · Summer 2025<br>I worked on composite materials prediction and defect detection, earning first place for my research poster.</p>
-<p><b>University of Pittsburgh</b> · Undergraduate researcher · Sep 2024 – Jul 2025<br>I analyzed atomic force microscopy data to study contact mechanics and adhesion.</p>
-<p><b>Headstarter AI</b> · Software engineering fellow · Jul – Sep 2024<br>I led a team of fellows and built web applications with Next.js, OpenAI and Pinecone.</p>
-<p><b>SuperTutor</b> · Web development intern · May – Aug 2024<br>I developed React components and worked on full-stack improvements to the tutoring platform.</p>
-<h3>Selected work</h3>
-<p><b>FPGA statistical arbitrage engine</b> · Verified fixed-point RTL against Python over 2,000 simulated events. Signal latency measured 2–10 cycles in simulation.</p>
-<p><b>HRT macro placement</b> · Produced legal chip layouts on 18 benchmarks and beat simulated annealing on 11.</p>
-<p><b>SOAR Rocketry</b> · Modeled thrust curves in BurnSim and supported motor fabrication.</p>
-<p><b>Preprint</b> · Linear regression with the Moore–Penrose pseudoinverse and gradient descent, arXiv:2505.23552 (2025).</p>
-<h3>Tools</h3><p>Python, C++, C, MATLAB, JavaScript, SystemVerilog, NumPy, pandas, PyTorch, scikit-learn, Linux, Git</p>
-</dialog>
 <script>
 const ink='#252b28',orange='#e9501b',paper='#faf9f3'
 const range=n=>Array.from({length:n},(_,i)=>i)
