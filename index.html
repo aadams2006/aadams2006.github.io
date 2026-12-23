@@ -1,283 +1,372 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alexander Adams | Software, Quant &amp; Machine Learning</title>
-<meta name="description" content="University of Pittsburgh engineering and applied mathematics student building trading systems, materials ML models, and digital-design projects. Seeking Summer 2027 internships.">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexander Adams — Mechanical Engineering &amp; Applied Mathematics</title>
+<meta name="description" content="Alex Adams, University of Pittsburgh. Research in computational mechanics and materials, quantitative trading systems, and software.">
 <link rel="canonical" href="https://aadams2006.github.io/">
-<meta property="og:title" content="Alexander Adams | Software, Quant &amp; Machine Learning">
-<meta property="og:description" content="Trading systems, scientific machine learning, and digital design. Seeking Summer 2027 internships.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://aadams2006.github.io/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f7f7f5;
-    --surface:#ffffff;
-    --ink:#0b0d10;
-    --muted:#565c63;
-    --faint:#9da3a9;
-    --line:rgba(11,13,16,0.09);
-    --line-strong:rgba(11,13,16,0.24);
-    --accent:#1449e0;
-    --accent-dim:rgba(20,73,224,0.08);
-    --pos:#0e8f5d;
-    --neg:#b0231c;
-    --display:'Space Grotesk', sans-serif;
-    --mono:'JetBrains Mono', monospace;
-    --sans:'Inter', sans-serif;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:var(--sans); -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit;}
-  ::selection{background:var(--accent); color:#fff;}
-  img{max-width:100%; display:block;}
-
-
-  header.topnav{
-    position:fixed; top:0; left:0; width:100%; z-index:200;
-    background:rgba(247,247,245,0.85); backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-    height:64px;
-  }
-  .nav-inner{
-    max-width:1180px; margin:0 auto; height:100%; padding:0 2rem;
-    display:flex; align-items:center; justify-content:space-between;
-  }
-  .wordmark{font-family:var(--display); font-weight:600; font-size:1.05rem; letter-spacing:-0.01em; text-decoration:none;}
-  .wordmark span{color:var(--accent);}
-  nav.links{display:flex; gap:2rem;}
-  nav.links a{
-    font-family:var(--mono); font-size:0.78rem; text-decoration:none; color:var(--muted);
-    position:relative; padding:0.3rem 0;
-  }
-  nav.links a::after{
-    content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--accent);
-    transition:width .25s ease;
-  }
-  nav.links a:hover{color:var(--ink);}
-  nav.links a:hover::after{width:100%;}
-  .nav-toggle{display:none; background:none; border:none; cursor:pointer; padding:0.4rem;}
-  .nav-toggle span{display:block; width:22px; height:2px; background:var(--ink); margin:4px 0;}
-
-
-  .hero{
-    position:relative; padding:9.5rem 2rem 4rem; max-width:1180px; margin:0 auto;
-    display:grid; grid-template-columns:1.1fr 0.9fr; gap:2rem; align-items:center; min-height:640px;
-  }
-  .hero-copy .eyebrow{
-    font-family:var(--mono); font-size:0.75rem; color:var(--accent); letter-spacing:0.08em; margin-bottom:1.2rem;
-    text-transform:uppercase;
-  }
-  .hero-copy h1{
-    font-family:var(--display); font-weight:600; font-size:clamp(2.4rem,4.6vw,3.6rem);
-    line-height:1.08; letter-spacing:-0.02em; margin:0 0 1.2rem;
-  }
-  .hero-copy p{font-size:1.08rem; line-height:1.7; color:var(--muted); max-width:46ch; margin:0 0 1.6rem;}
-  .hero-links{display:flex; gap:1.6rem; font-family:var(--mono); font-size:0.82rem;}
-  .hero-links a{text-decoration:none; border-bottom:1px solid var(--line-strong); padding-bottom:2px;}
-  .hero-links a:hover{border-color:var(--accent); color:var(--accent);}
-  .hero-visual{position:relative; height:440px;}
-  #netCanvas{width:100%; height:100%; display:block;}
-
-
-  section{max-width:1180px; margin:0 auto; padding:4rem 2rem; border-bottom:1px solid var(--line);}
-  section:last-of-type{border-bottom:none;}
-  .sec-head{display:flex; align-items:baseline; gap:0.9rem; margin-bottom:2rem;}
-  .sec-head .tag{font-family:var(--mono); font-size:0.72rem; color:var(--accent); letter-spacing:0.08em;}
-  .sec-head h2{font-family:var(--display); font-weight:600; font-size:1.6rem; margin:0; letter-spacing:-0.01em;}
-  .sec-note{color:var(--muted); font-size:0.98rem; max-width:62ch; line-height:1.7; margin-bottom:2rem;}
-
-
-  .entry{
-    display:grid; grid-template-columns:150px 1fr; gap:1.6rem;
-    padding:1.6rem 0; border-top:1px solid var(--line);
-  }
-  .entry:first-of-type{border-top:none;}
-  .entry .when{font-family:var(--mono); font-size:0.72rem; color:var(--faint); padding-top:0.2rem;}
-  .entry .who{font-family:var(--display); font-size:1.15rem; font-weight:600; margin:0 0 0.15rem;}
-  .entry .where{font-family:var(--mono); font-size:0.74rem; color:var(--accent); margin-bottom:0.9rem;}
-  .entry ul{margin:0; padding-left:1.1rem; color:var(--muted); font-size:0.93rem; line-height:1.65;}
-  .entry li{margin-bottom:0.5rem;}
-  .metric{color:var(--ink); font-family:var(--mono); font-weight:600;}
-
-
-  .grid-research{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.3rem;}
-  .card{border:1px solid var(--line); background:var(--surface); padding:1.6rem; transition:border-color .2s ease, transform .2s ease;}
-  .card:hover{border-color:var(--accent); transform:translateY(-3px);}
-  .card .kicker{font-family:var(--mono); font-size:0.66rem; color:var(--faint); letter-spacing:0.05em; text-transform:uppercase;}
-  .card h3{font-family:var(--display); font-weight:600; font-size:1.1rem; margin:0.4rem 0 0.9rem;}
-  .card ul{margin:0; padding-left:1.1rem; color:var(--muted); font-size:0.9rem; line-height:1.6;}
-  .card li{margin-bottom:0.45rem;}
-  .card .stat-row{display:flex; gap:1.4rem; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--line);}
-  .card .stat{font-family:var(--mono);}
-  .card .stat b{display:block; color:var(--accent); font-size:1.02rem;}
-  .card .stat small{color:var(--faint); font-size:0.63rem; letter-spacing:0.03em; text-transform:uppercase;}
-  .card canvas.spark{width:100%; height:60px; display:block; margin-top:0.9rem;}
-
-
-  .skills-cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:2rem;}
-  .skills-cols h4{font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em; color:var(--accent); text-transform:uppercase; margin:0 0 0.9rem;}
-  .tagset{display:flex; flex-wrap:wrap; gap:0.5rem;}
-  .tagset span{font-family:var(--mono); font-size:0.76rem; color:var(--muted); border:1px solid var(--line); padding:0.35rem 0.65rem; background:var(--surface);}
-
-
-  .contact-block{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:2rem;}
-  .contact-block .big-mail{font-family:var(--display); font-weight:600; font-size:clamp(1.4rem,2.8vw,2rem); text-decoration:none; border-bottom:1px solid var(--line-strong);}
-  .contact-block .big-mail:hover{color:var(--accent); border-color:var(--accent);}
-  .contact-block .links{display:flex; gap:1.4rem; font-family:var(--mono); font-size:0.8rem; color:var(--muted);}
-  .contact-block .links a{text-decoration:none; border-bottom:1px solid transparent;}
-  .contact-block .links a:hover{color:var(--accent); border-color:var(--accent);}
-
-  footer{max-width:1180px; margin:0 auto; padding:1.6rem 2rem; font-family:var(--mono); font-size:0.68rem; color:var(--faint);}
-
-
-
-  @media (prefers-reduced-motion: reduce){
-
-  }
-
-  @media (max-width:900px){
-    .hero{grid-template-columns:1fr; padding-top:7rem;}
-    .hero-visual{height:260px; order:-1;}
-
-
-
-    nav.links{
-      display:none; position:absolute; top:64px; left:0; right:0; background:var(--surface);
-      flex-direction:column; gap:0; border-bottom:1px solid var(--line); padding:0.5rem 0;
-    }
-    nav.links.open{display:flex;}
-    nav.links a{padding:0.8rem 2rem;}
-    .nav-toggle{display:block;}
-    .entry, .edu-row{grid-template-columns:1fr; gap:0.4rem;}
-    section, .hero, .stat-band{padding-left:1.3rem; padding-right:1.3rem;}
-  }
-
-  section{scroll-margin-top:80px;}
-  .hero{border-bottom:1px solid var(--line);}
-  .hero-copy .eyebrow{text-transform:none;letter-spacing:0.02em;font-size:0.9rem;}
-  .hero-copy h1{font-size:clamp(2.3rem,4.4vw,3.5rem);}
-  .hero-copy p.availability{font-size:0.94rem;max-width:53ch;}
-  .hero-links,.project-links{display:flex;flex-wrap:wrap;gap:0.8rem 1.3rem;}
-  .project-links{margin-top:1.2rem;}
-  .project-links a{font-family:var(--mono);font-size:0.75rem;color:var(--accent);text-underline-offset:4px;}
-  .grid-research{grid-template-columns:repeat(2,minmax(0,1fr));}
-  #projects>.grid-research:not(.compact-grid)>.card:last-child{grid-column:1/-1;}
-  .card p,.entry p:not(.where){font-size:0.93rem;line-height:1.7;color:var(--muted);}
-  .card p.kicker{font-family:var(--mono);font-size:0.68rem;line-height:1.6;color:var(--muted);margin:0;}
-  .card .project-status{border-top:1px solid var(--line);padding-top:0.9rem;font-size:0.85rem;}
-  .more-heading{font-family:var(--display);font-size:1.15rem;margin:2.4rem 0 1rem;}
-  .skills-cols{margin-top:2.2rem;}
-  .skills-cols h3{font-family:var(--mono);font-size:0.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.04em;margin:0 0 1rem;}
-  .entry .when{color:var(--muted);line-height:1.7;}
-  .entry .where{margin-top:0.3rem;}
-  .updated{margin-left:1rem;}
-  .skip-link{position:absolute;top:-70px;left:1rem;z-index:300;padding:1rem;background:var(--surface);}
-  .skip-link:focus{top:0.5rem;}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px;}
-  @media(max-width:600px){.grid-research{grid-template-columns:1fr;}.hero-visual{height:180px;}.hero{gap:1rem;}.card{padding:1.3rem;}.updated{display:block;margin:0.5rem 0 0;}}
-</style></head><body><a href="#main" class="skip-link">Skip to content</a><header class="topnav"><div class="nav-inner"><a href="#top" class="wordmark">Alexander<span>.</span>Adams</a><nav class="links" id="navLinks" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#writing">Writing</a><a href="#contact">Contact</a><a href="resume.pdf">Resume</a></nav><button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button></div></header><main id="main"><div id="top"></div><section class="hero"><div class="hero-copy"><div class="eyebrow">Alexander Adams</div><h1>Software, quantitative systems, and machine learning</h1><p>I’m a mechanical engineering and applied mathematics student at the University of Pittsburgh. I build trading systems, research models for materials, and tools that make those models usable.</p><p class="availability">Seeking Summer 2027 internships in software engineering, quantitative research, and machine learning, with a preference for New York City.</p><div class="hero-links"><a href="#projects">View Projects <span aria-hidden="true">↗</span></a><a href="resume.pdf">Resume <span aria-hidden="true">↗</span></a><a href="https://github.com/aadams2006">GitHub <span aria-hidden="true">↗</span></a></div></div><div class="hero-visual" aria-hidden="true"><canvas id="netCanvas"></canvas></div></section><section id="projects"><div class="sec-head"><span class="tag">01</span><h2>Selected Projects</h2></div><div class="grid-research"><article class="card"><p class="kicker">Python · asyncio · pandas · NumPy</p><h3>Limex Trading Systems</h3><p>Built statistical arbitrage, breadth scalping, and momentum breakout strategies for the Limex Trading Challenge. Developed asynchronous API workflows for market data and order submission, with position tracking and trade logging.</p><p class="project-status">Context: Paper trading, August to September 2025.</p><div class="project-links"><a href="https://github.com/aadams2006/Limex-Quant-Challenge">Code <span aria-hidden="true">↗</span></a></div></article><article class="card"><p class="kicker">SystemVerilog · Python · Fixed-point arithmetic</p><h3>FPGA Statistical Arbitrage Engine</h3><p>Built an RTL pipeline that tracks two symbols, computes a hedge-adjusted spread and rolling z-score, and emits trading signals. Added a Python reference model, deterministic market feeds, and tests for message encoding, book updates, and signal generation.</p><p class="project-status">Status: Educational prototype with RTL simulation. FPGA synthesis and board benchmarks remain to be completed.</p><div class="project-links"><a href="https://github.com/aadams2006/fpga_stat_arb_engine/tree/main/fpga_stat_arb_engine">Code <span aria-hidden="true">↗</span></a></div></article><article class="card"><p class="kicker">Graph neural networks · Ensemble modeling · Browser inference</p><h3>Lattice Stiffness Prediction</h3><p>Developed a five-model GCN ensemble to predict Voronoi lattice stiffness from graph geometry. Built a browser app for uploading lattice graphs and inspecting predictions, model disagreement, and training-range warnings.</p><p class="project-status">Results: Test R² 0.9528; external-set R² 0.4024. The external result shows a substantial generalization gap.</p><div class="project-links"><a href="https://aadams2006.github.io/NSF-REU-Summer-26/">Demo <span aria-hidden="true">↗</span></a><a href="https://github.com/aadams2006/NSF-REU-Summer-26">Code <span aria-hidden="true">↗</span></a><a href="https://github.com/aadams2006/NSF-REU-Summer-26/blob/main/apps/lattice_predictor/README.md">Model Notes <span aria-hidden="true">↗</span></a></div></article><article class="card"><p class="kicker">scikit-learn · Random forests · Experimental data</p><h3>Thin-Film Modeling and Validation</h3><p>Built models for PDMS film thickness across three solvent systems. Extended evaluation to grouped cross-validation, unseen solvents, and concentration extrapolation, while separating bonded and mobile thickness targets. Documented transfer failures and the need for independent experiments.</p><div class="project-links"><a href="https://github.com/aadams2006/Pitt-ML-MSE-Project">Code <span aria-hidden="true">↗</span></a><a href="https://github.com/aadams2006/Pitt-ML-MSE-Project/tree/main/near_term">Methods and Results <span aria-hidden="true">↗</span></a></div></article><article class="card"><p class="kicker">Autoencoders · DEC/IDEC · Scientific imaging</p><h3>Clustering Ferroelectric Microstructure</h3><p>Developed clustering workflows for STEM-derived vector pair correlation functions. Compared K-means, DEC, and IDEC across repeated seeds and mapped cluster assignments back onto image coordinates.</p><p class="project-status">Status: Synthetic benchmarks and research-image exploration. Cluster maps require physical validation before they can be interpreted as phase boundaries.</p><div class="project-links"><a href="https://github.com/aadams2006/CMU-vPCF-Project">Code <span aria-hidden="true">↗</span></a><a href="https://github.com/aadams2006/CMU-vPCF-Project/tree/master/Phase%20Boundary%20Testing">Evaluation Notes <span aria-hidden="true">↗</span></a></div></article></div><h3 class="more-heading">More Projects</h3><div class="grid-research compact-grid"><article class="card"><p class="kicker">Fluid mechanics · Market microstructure · Numerical PDEs</p><h3>Market Microstructure and Liquidity Dynamics</h3><p>Applied the Reynolds Transport Theorem to model limit-order-book liquidity in price space. Derived an advection–diffusion model and implemented finite-difference simulations to explore liquidity drift, diffusion, and market regimes.</p></article><article class="card"><h3>HRT Macro Placement Challenge</h3><p>Developed a greedy chip-floorplanning algorithm and compared placement validity and estimated wirelength against a simulated-annealing baseline.</p></article><article class="card"><h3>Portfolio Optimization</h3><p>Built a Python tool for exploring efficient frontiers and minimum-volatility and maximum-Sharpe allocations using historical prices, Monte Carlo simulation, and constrained optimization.</p><div class="project-links"><a href="https://github.com/aadams2006/Quant-MPT-Optimizer">Code <span aria-hidden="true">↗</span></a></div></article></div></section><section id="experience"><div class="sec-head"><span class="tag">02</span><h2>Experience</h2></div><article class="entry"><div class="when">August 2025 to present</div><div><h3 class="who">Undergraduate Researcher</h3><p class="where">Carnegie Mellon University</p><p>Developing unsupervised learning workflows for ferroelectric materials, with a focus on clustering evaluation and mapping model outputs back to microscopy data.</p></div></article><article class="entry"><div class="when">August 2025 to present</div><div><h3 class="who">Undergraduate Researcher</h3><p class="where">University of Pittsburgh</p><p>Combining thin-film experiments, predictive modeling, and validation across solvents and process conditions.</p></div></article><article class="entry"><div class="when">June to August 2026</div><div><h3 class="who">NSF REU, Machine Learning</h3><p class="where">New Jersey Institute of Technology</p><p>Developed graph-based models for lattice stiffness and evaluated architecture choices, ensemble behavior, and performance on external geometries.</p></div></article><article class="entry"><div class="when">August to September 2025</div><div><h3 class="who">Quantitative Trading Intern</h3><p class="where">Limex</p><p>Developed Python strategies and asynchronous trading workflows for the Limex Trading Challenge.</p></div></article></section><section id="about"><div class="sec-head"><span class="tag">03</span><h2>About</h2></div><p class="sec-note">I’m pursuing B.S. degrees in Mechanical Engineering and Applied Mathematics, with a minor in Electrical Engineering, at the University of Pittsburgh. I expect to graduate in spring 2028.</p><p class="sec-note">My work spans scientific machine learning, quantitative trading, and digital design. I’m interested in problems where the model, implementation, and evaluation all need to hold up.</p><div class="skills-cols"><div><h3>Programming</h3><div class="tagset"><span>Python</span><span>C++</span><span>C</span><span>MATLAB</span><span>JavaScript</span><span>SystemVerilog</span></div></div><div><h3>Data and ML</h3><div class="tagset"><span>NumPy</span><span>pandas</span><span>scikit-learn</span><span>graph neural networks</span><span>autoencoders</span></div></div><div><h3>Systems and numerical methods</h3><div class="tagset"><span>asyncio</span><span>RTL simulation</span><span>fixed-point arithmetic</span><span>optimization</span><span>numerical PDEs</span></div></div></div></section><section id="writing"><div class="sec-head"><span class="tag">04</span><h2>Writing</h2></div><article class="card"><p class="kicker">arXiv preprint | May 2025</p><h3>Comparing the Moore-Penrose Pseudoinverse and Gradient Descent for Solving Linear Regression Problems: A Performance Analysis</h3><p>Compared direct and iterative linear regression solvers in terms of runtime, numerical stability, and predictive performance.</p><div class="project-links"><a href="https://arxiv.org/abs/2505.23552">Read Preprint <span aria-hidden="true">↗</span></a><a href="https://github.com/aadams2006/Moore-Pinv-Gd">Code <span aria-hidden="true">↗</span></a></div></article></section><section id="contact"><div class="sec-head"><span class="tag">05</span><h2>Contact</h2></div><p class="sec-note">I’m looking for Summer 2027 opportunities in software engineering, quantitative research, and machine learning. New York City is my preferred location.</p><div class="contact-block"><a class="big-mail" href="mailto:asa298@pitt.edu">asa298@pitt.edu</a><div class="project-links"><a href="https://github.com/aadams2006">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/alexsadams">LinkedIn <span aria-hidden="true">↗</span></a><a href="resume.pdf">Resume <span aria-hidden="true">↗</span></a></div></div></section><footer>© <span id="year">2026</span> Alexander Adams <span class="updated">Updated October 2026</span></footer></main><script>document.getElementById('year').textContent = new Date().getFullYear();
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-navToggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', String(open));
-});
-navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  navLinks.classList.remove('open');
-  navToggle.setAttribute('aria-expanded', 'false');
-}));
-
-(function(){
-  const canvas = document.getElementById('netCanvas');
-  const ctx = canvas.getContext('2d');
-  let w, h, nodes = [], pulses = [];
-  const ACCENT = '#1449e0';
-  const LINE = 'rgba(11,13,16,0.10)';
-
-  function resize(){
-    const rect = canvas.parentElement.getBoundingClientRect();
-    w = canvas.width = rect.width * devicePixelRatio;
-    h = canvas.height = rect.height * devicePixelRatio;
-    canvas.style.width = rect.width + 'px';
-    canvas.style.height = rect.height + 'px';
-  }
-  function initNodes(){
-    nodes = [];
-    const count = w < 500*devicePixelRatio ? 16 : 26;
-    for(let i=0;i<count;i++){
-      nodes.push({
-        x: Math.random()*w, y: Math.random()*h,
-        vx: (Math.random()-0.5)*0.15, vy: (Math.random()-0.5)*0.15,
-        r: 1.6 + Math.random()*1.8
-      });
-    }
-  }
-  function maybeSpawnPulse(){
-    if(Math.random() < 0.01 && nodes.length > 2){
-      const a = nodes[Math.floor(Math.random()*nodes.length)];
-      const b = nodes[Math.floor(Math.random()*nodes.length)];
-      if(a!==b) pulses.push({a, b, t:0});
-    }
-  }
-  function draw(){
-    ctx.clearRect(0,0,w,h);
-    // edges
-    for(let i=0;i<nodes.length;i++){
-      for(let j=i+1;j<nodes.length;j++){
-        const dx = nodes[i].x-nodes[j].x, dy = nodes[i].y-nodes[j].y;
-        const dist = Math.sqrt(dx*dx+dy*dy);
-        const maxDist = 170*devicePixelRatio;
-        if(dist < maxDist){
-          ctx.strokeStyle = LINE;
-          ctx.lineWidth = 1;
-          ctx.globalAlpha = 1 - dist/maxDist;
-          ctx.beginPath();
-          ctx.moveTo(nodes[i].x, nodes[i].y);
-          ctx.lineTo(nodes[j].x, nodes[j].y);
-          ctx.stroke();
-          ctx.globalAlpha = 1;
-        }
-      }
-    }
-    // pulses
-    pulses.forEach(p=>{
-      p.t += 0.02;
-      const x = p.a.x + (p.b.x-p.a.x)*p.t;
-      const y = p.a.y + (p.b.y-p.a.y)*p.t;
-      ctx.fillStyle = ACCENT;
-      ctx.beginPath();
-      ctx.arc(x, y, 2.4*devicePixelRatio, 0, Math.PI*2);
-      ctx.fill();
-    });
-    pulses = pulses.filter(p=>p.t < 1);
-    // nodes
-    nodes.forEach(n=>{
-      ctx.fillStyle = '#0b0d10';
-      ctx.globalAlpha = 0.55;
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r*devicePixelRatio, 0, Math.PI*2);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-    });
-  }
-  function tick(){
-    nodes.forEach(n=>{
-      n.x += n.vx*devicePixelRatio; n.y += n.vy*devicePixelRatio;
-      if(n.x < 0 || n.x > w) n.vx *= -1;
-      if(n.y < 0 || n.y > h) n.vy *= -1;
-    });
-    maybeSpawnPulse();
-    draw();
-    if(!reduceMotion) requestAnimationFrame(tick);
-  }
-  resize(); initNodes(); draw();
-  if(!reduceMotion){ requestAnimationFrame(tick); }
-  window.addEventListener('resize', ()=>{ resize(); initNodes(); draw(); });
-})();
-
-</script></body></html>
+:root{--ink:#202422;--paper:#faf9f3;--red:#c3421a;--line:#bcbfb5;--muted:#555b56;--serif:Georgia,'Times New Roman',serif;--mono:'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 Arial,sans-serif}
+body:before{content:"";position:absolute;inset:0 0 auto;height:780px;pointer-events:none;z-index:-1;background-image:linear-gradient(#4e654610 1px,transparent 1px),linear-gradient(90deg,#4e654610 1px,transparent 1px);background-size:25px 25px;mask-image:linear-gradient(#000 60%,transparent)}
+main,header,footer{width:min(1140px,89%);margin:auto}
+header,nav,.links,figcaption,.bar,footer,.switch{display:flex;align-items:center}
+header,footer,figcaption,.bar{justify-content:space-between}
+header{height:87px;border-bottom:1px solid var(--ink)}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{border:0;background:none;padding:0;font:inherit}
+a:hover,button:hover,summary:hover strong{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+nav,.links{gap:28px;font-size:15px}
+.logo{display:flex;align-items:center;gap:13px;font:italic bold 32px var(--serif);letter-spacing:-3px}
+.logo svg{width:59px}
+.resume{border:1px solid;padding:7px 14px}
+.hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:55px 0 62px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,strong{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(78px,8.45vw,115px);line-height:.88;letter-spacing:-.064em;margin:24px 0 28px}
+.accent,h1 span,.num{color:var(--red)}
+.meta,.num,time,.type,figcaption,.filters,footer{font:13px/1.5 var(--mono)}
+.meta,.type,.num{text-transform:uppercase;letter-spacing:.08em}
+.meta:before{content:"";display:inline-block;width:8px;height:8px;margin-right:11px;background:var(--red)}
+.intro{font-size:18px;line-height:1.58;max-width:455px}
+.links{margin-top:26px;gap:22px;flex-wrap:wrap}
+.links a,.more a,.paper a{border-bottom:1px solid var(--line);padding-bottom:2px}
+.links a:after,.more a:after,.paper a:after{content:" ↗";color:var(--red)}
+figure{min-width:0}
+#plot{width:100%;display:block;overflow:visible}
+figcaption{margin:0 5%;border-top:1px solid var(--line);padding-top:12px;gap:10px}
+.switch{gap:6px}
+.switch button,.close{border:1px solid var(--line);width:36px;height:34px;font:20px Arial}
+.switch button:hover,.close:hover{border-color:var(--red)}
+section{border-top:1.5px solid;padding:35px 0 70px;scroll-margin-top:10px}
+h2{font-size:46px;line-height:1.1;letter-spacing:-.045em}
+h2 .num{vertical-align:top;display:inline-block;margin:5px 15px 0 0}
+.bar{margin-bottom:25px;gap:18px;flex-wrap:wrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{padding:6px 11px}
+[aria-pressed=true]{background:var(--ink);color:white}
+[aria-pressed=true]:hover{color:#ffae91}
+details,.job{border-top:1px solid var(--line)}
+summary,.job{display:grid;align-items:center;grid-template-columns:92px 1fr 190px 82px 30px;gap:16px;padding:19px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:26px var(--mono);text-align:right}
+[open] summary:after{content:"−";color:var(--red)}
+summary svg{width:84px;height:58px}
+strong,h3{display:block;font-size:27px;line-height:1.18;letter-spacing:-.025em}
+small{display:block;font-size:14px;color:var(--muted);margin-top:5px}
+time,.type{color:var(--muted)}
+.type{font-size:12px}
+.more{margin:0 5% 30px 108px;max-width:680px}
+.more a,.paper a{display:inline-block;margin:14px 20px 0 0;font-size:14px}
+.job{grid-template-columns:180px 1fr 46%;cursor:auto;align-items:start;padding:24px 0}
+.job p,.paper p{color:#424944}
+section>h2{margin-bottom:28px}
+.paper{max-width:760px;margin:25px 0}
+.paper h3{margin:8px 0}
+#contact p{max-width:550px}
+footer{padding:20px 0 40px;border-top:1px solid}
+dialog{background:var(--paper);color:inherit;width:min(820px,96%);border:1px solid;padding:32px}
+dialog::backdrop{background:#15171299}
+dialog h2{font-size:34px;margin-bottom:10px}
+dialog h3{font-size:22px;border-bottom:1px solid;margin:16px 0 6px}
+dialog p{font-size:14px;margin:5px 0}
+.skip{position:absolute;top:-200px}.skip:focus{top:5px;background:white}
+@media(max-width:950px){
+.hero{grid-template-columns:48% 52%}.intro{font-size:16px}nav{gap:16px}
+summary{grid-template-columns:80px 1fr 140px 55px 20px}.more{margin-left:96px}
+.job{grid-template-columns:155px 1fr}.job p{grid-column:2}
+}
+@media(max-width:740px){
+header{height:auto;padding:16px 0;align-items:start}nav{justify-content:flex-end;gap:10px 15px;font-size:14px;flex-wrap:wrap}
+.logo svg{width:45px}.resume{padding:2px 7px}.hero{display:block;padding:39px 0}
+h1{font-size:clamp(65px,16vw,95px);margin:20px 0}figure{max-width:510px;margin:25px auto 0}
+figcaption{margin:0;font-size:11px}.links{margin-top:18px;gap:16px}
+h2{font-size:37px}section{padding:25px 0 45px}.filters{font-size:12px;gap:2px}.filters button{padding:6px}
+summary{grid-template-columns:60px 1fr 20px;gap:4px 12px}summary svg{width:60px;grid-row:1/3}
+summary:after{grid-column:3;grid-row:1/3}.type{font-size:10px;grid-column:2}summary time{display:none}strong,h3{font-size:22px}
+.more{margin:0 0 22px}.job{display:block}.job h3{margin:6px 0}.job p{font-size:15px}
+footer{font-size:11px}dialog{padding:18px}
+}
+@media(max-width:540px){nav{font-size:12px;gap:9px;justify-content:end}header{gap:8px}.logo svg{width:36px}nav a[href="#contact"]{display:none}summary span{min-width:0;overflow-wrap:anywhere}.filters button{font-size:11px;padding:7px 4px}.meta{font-size:11px}dialog{overflow-wrap:anywhere}}
+@media print{dialog{line-height:1.25}dialog h3{margin-top:9px}dialog .bar{display:none}body:has(dialog[open])>*:not(dialog){display:none}dialog[open]{position:static;max-height:none;width:100%;padding:0;border:none;overflow:visible}dialog button{display:none}dialog p{font-size:10pt}dialog::backdrop{background:white}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="logo" href="#top" aria-label="Alex Adams home"><svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M2 36 21 5l18 31H2M24 36 43 5l18 31H24"/><path d="M4 26h55" stroke="#d94c1a" stroke-width="2"/></svg></a>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#contact">Contact</a><button class="resume" onclick="document.querySelector('dialog').showModal()">Résumé ↗</button></nav>
+</header>
+<main id="main">
+<div class="hero" id="about">
+<div>
+<div class="meta">University of Pittsburgh · ’28</div>
+<h1>Alexander<br>Adams<span>.</span></h1>
+<p class="intro">I’m Alex. I study mechanical engineering and applied mathematics at Pitt. I build models of how materials deform, write trading software, and sometimes put the math into hardware.</p>
+<div class="links"><a href="mailto:asa298@pitt.edu">Email</a><a href="https://github.com/aadams2006">GitHub</a><a href="https://www.linkedin.com/in/alexsadams">LinkedIn</a></div>
+</div>
+<figure>
+<svg id="plot" viewBox="0 0 600 420" role="img" aria-labelledby="caption"></svg>
+<figcaption><span id="caption" aria-live="polite"></span><span class="switch"><button aria-label="Previous figure" onclick="draw(-1)">←</button><button aria-label="Next figure" onclick="draw(1)">→</button></span></figcaption>
+</figure>
+</div>
+<section id="projects">
+<div class="bar"><h2><span class="num">01</span>Projects</h2><div class="filters" role="group" aria-label="Filter projects"></div></div>
+<details data-category="Engineering">
+<summary><svg data-icon="cell" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Voronoi lattice mechanics</strong><small>MOOSE · Finite element analysis</small></span><span class="type">Engineering</span><time>2026</time></summary>
+<div class="more"><p>How does disorder change the way a lattice carries a load? I wrote a parameter sweep that varies the randomness of a two-dimensional Voronoi-like network and models its members as beams in MOOSE. This lets me vary the geometry systematically for mechanics experiments.</p><a href="https://github.com/aadams2006/moose-research">Code</a></div>
+</details>
+<details data-category="Quant">
+<summary><svg data-icon="chip" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>FPGA statistical arbitrage engine</strong><small>SystemVerilog · Python · AXI-Stream</small></span><span class="type">Quant</span><time>2026</time></summary>
+<div class="more"><p>I built a pipeline that decodes market messages, updates a two-symbol order book and computes a fixed-point z-score. I checked 2,000 simulated events against a Python reference, including 222 actionable signals. The pipeline took 2–10 clock cycles in RTL simulation. I haven’t benchmarked it on a physical board.</p><a href="https://github.com/aadams2006/fpga_stat_arb_engine/tree/main/fpga_stat_arb_engine">Code</a></div>
+</details>
+<details data-category="Quant">
+<summary><svg data-icon="chart" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Natural Gas Services Group</strong><small>Equity research · Compressor fleet economics</small></span><span class="type">Quant</span><time>2026</time></summary>
+<div class="more"><p>What does a compressor count miss? Excluding an acquisition, NGS added just 17 net rented units year over year while rented capacity rose by 67,090 horsepower. I used horsepower to study fleet growth and compared the economics of adding capacity with paying down debt.</p><a href="#ngs">Research note</a></div>
+</details>
+<details data-category="Research">
+<summary><svg data-icon="cell" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Predicting lattice stiffness</strong><small>NJIT · Graph neural networks · Browser demo</small></span><span class="type">Research</span><time>2026</time></summary>
+<div class="more"><p>I turned lattice geometries into graphs and compared four architectures over five random seeds. My five-model ensemble reached R² of 0.9528 on the test split and 0.4024 on external data. That gap led me to show model disagreement and training-range warnings in the browser predictor.</p><a href="https://aadams2006.github.io/NSF-REU-Summer-26/">Try the predictor</a><a href="https://github.com/aadams2006/NSF-REU-Summer-26">Code</a><a href="https://github.com/aadams2006/NSF-REU-Summer-26/blob/main/apps/lattice_predictor/README.md">Model notes</a></div>
+</details>
+<details data-category="Research">
+<summary><svg data-icon="dots" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Mapping ferroelectric microstructure</strong><small>Carnegie Mellon · STEM · Clustering</small></span><span class="type">Research</span><time>2025–26</time></summary>
+<div class="more"><p>I compared k-means and deep clustering on vector pair correlation functions from 380 microscopy sites. At three clusters, IDEC averaged 0.491 adjusted Rand index against 0.199 for k-means across five seeds. I mapped assignments back to image coordinates to check where the groups appeared. A cluster alone cannot establish a phase boundary.</p><a href="https://github.com/aadams2006/CMU-vPCF-Project">Code</a><a href="https://github.com/aadams2006/CMU-vPCF-Project/tree/master/Phase%20Boundary%20Testing">Evaluation</a><a href="https://github.com/aadams2006/Conventional-STEM-Clustering">Earlier work</a></div>
+</details>
+<details data-category="Research">
+<summary><svg data-icon="dots" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Reconstructing atomic distances</strong><small>Carnegie Mellon · Physics-informed graph learning</small></span><span class="type">Research</span><time>2026</time></summary>
+<div class="more"><p>I trained a graph network to match reference structures and reconstruct peak distances from microscopy features. Reconstruction loss fell from 0.210 to 0.157. I also tested classification under simulated Poisson noise.</p></div>
+</details>
+<details data-category="Research">
+<summary><svg data-icon="wave" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Dip-coated polymer films</strong><small>Pitt · Thin films · Machine learning</small></span><span class="type">Research</span><time>2025–26</time></summary>
+<div class="more"><p>I dip-coated PDMS films using three solvent systems and modeled bonded and mobile layer thickness separately. Bayesian tuning reduced the mobile-layer prediction error by 21.3% against a baseline random forest. Sequential holdouts exposed a large distribution shift, so I tested transfer to unseen solvents and concentrations separately from validation on augmented data.</p><a href="https://github.com/aadams2006/Pitt-ML-MSE-Project">Code</a><a href="https://github.com/aadams2006/Pitt-ML-MSE-Project/tree/main/near_term">Validation</a><a href="https://github.com/aadams2006/Pitt-PINN-Project">Physics-informed modeling</a></div>
+</details>
+<details data-category="Engineering">
+<summary><svg data-icon="chip" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Chip floorplanning</strong><small>Hudson River Trading · Macro Placement Challenge</small></span><span class="type">Engineering</span><time>2026</time></summary>
+<div class="more"><p>I tested five ways to order chip macros before placing them greedily using estimated wirelength. The algorithm produced legal placements on all 18 IBM ICCAD04 benchmarks and beat simulated annealing on 11. Runs averaged 3.9 seconds.</p><a href="https://github.com/aadams2006/Hudson-River-Trading-Macro-Challenge">Code</a></div>
+</details>
+<details data-category="Quant">
+<summary><svg data-icon="chart" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Prosperity 4</strong><small>IMC Trading · Market simulation</small></span><span class="type">Quant</span><time>2026</time></summary>
+<div class="more"><p>I backtested momentum and statistical arbitrage strategies across seven simulated instruments. Over more than 50 iterations, I adjusted position sizes and entry thresholds using data from prior rounds.</p><a href="https://github.com/aadams2006/IMC-Trading-Challenge-2026">Code</a></div>
+</details>
+<details data-category="Engineering">
+<summary><svg data-icon="wave" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Optimization experiments</strong><small>Pitt · Numerical methods</small></span><span class="type">Engineering</span><time>2026</time></summary>
+<div class="more"><p>I collected my applied optimization coursework and numerical experiments in a course repository.</p><a href="https://github.com/aadams2006/Matml-Optimization-Repo">Code</a></div>
+</details>
+<details data-category="Quant">
+<summary><svg data-icon="wave" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Liquidity as a flow</strong><small>Fluid mechanics · Market microstructure</small></span><span class="type">Quant</span><time>2025</time></summary>
+<div class="more"><p>I used the Reynolds transport theorem to describe liquidity moving through price space in a limit order book. I derived a one-dimensional advection–diffusion equation and used finite differences to explore how drift and diffusion change the shape of the book.</p><a href="https://github.com/aadams2006/Fluid-Mechanics-Project">Code</a></div>
+</details>
+<details data-category="Quant">
+<summary><svg data-icon="chart" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Asynchronous trading systems</strong><small>Limex · Python · asyncio</small></span><span class="type">Quant</span><time>2025</time></summary>
+<div class="more"><p>I built paper-trading strategies for statistical arbitrage, breadth scalping and momentum breakouts across more than 40 liquid equities. My asynchronous engine scanned over 300 opportunities per minute while tracking positions, orders and profit and loss.</p><a href="https://github.com/aadams2006/Limex-Quant-Challenge">Code</a></div>
+</details>
+<details data-category="Research">
+<summary><svg data-icon="dots" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Composites and defect detection</strong><small>North Dakota State · NSF REU</small></span><span class="type">Research</span><time>2025</time></summary>
+<div class="more"><p>I compared neural networks, nearest neighbors and random forests for composite materials data and worked on visual defect detection with YOLOv5. My poster earned first place at the summer research symposium.</p><a href="https://github.com/aadams2006/NSF-REU-2025">Regression</a><a href="https://github.com/aadams2006/NSF-REU-YOLOv5-Repo">Detection</a></div>
+</details>
+<details data-category="Research">
+<summary><svg data-icon="wave" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Humidity and nanoscale adhesion</strong><small>Pitt · Atomic force microscopy</small></span><span class="type">Research</span><time>2024–25</time></summary>
+<div class="more"><p>In the Jacobs lab, I studied how relative humidity affects adhesion. I processed more than 100 surface scans with MATLAB and Gwyddion to compare contact behavior across length scales.</p></div>
+</details>
+<details data-category="Quant">
+<summary><svg data-icon="chart" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Portfolio optimization</strong><small>Modern portfolio theory · Python</small></span><span class="type">Quant</span><time>2025</time></summary>
+<div class="more"><p>I simulated allocations across five equities, then solved constrained optimization problems to trace the efficient frontier and identify minimum-volatility and maximum-Sharpe portfolios on historical data.</p><a href="https://github.com/aadams2006/Quant-MPT-Optimizer">Code</a></div>
+</details>
+<details data-category="Research">
+<summary><svg data-icon="dots" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Linear regression solvers</strong><small>Independent research · arXiv</small></span><span class="type">Research</span><time>2025</time></summary>
+<div class="more"><p>I compared the Moore–Penrose pseudoinverse with gradient descent to see how runtime, numerical stability and prediction error change across datasets.</p><a href="https://arxiv.org/abs/2505.23552">Preprint</a><a href="https://github.com/aadams2006/Moore-Pinv-Gd">Code</a></div>
+</details>
+<details data-category="Engineering">
+<summary><svg data-icon="cell" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Statics and support reactions</strong><small>Pitt · MATLAB</small></span><span class="type">Engineering</span><time>2025</time></summary>
+<div class="more"><p>I wrote scripts to solve equilibrium equations and compare forces as loads and support configurations changed.</p><a href="https://github.com/aadams2006/Pitt-Statics-Matlab-Repo">Code</a></div>
+</details>
+<details data-category="Quant">
+<summary><svg data-icon="chip" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Order book workshop</strong><small>Inside HRT · Market data</small></span><span class="type">Quant</span><time>2025</time></summary>
+<div class="more"><p>A workshop on processing market data and maintaining order book state. The exercises focus on correctness and efficiency as updates arrive.</p><a href="https://github.com/aadams2006/inside-at-hrt">Workshop materials</a></div>
+</details>
+<details data-category="Engineering">
+<summary><svg data-icon="wave" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Rocket motor development</strong><small>Pitt SOAR · Propulsion R&amp;D</small></span><span class="type">Engineering</span><time>2024–26</time></summary>
+<div class="more"><p>I modeled thrust curves in BurnSim to compare motor configurations and helped the propulsion team fabricate solid motor components.</p></div>
+</details>
+<details data-category="Software">
+<summary><svg data-icon="cell" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Hovr</strong><small>Aerial logistics · Web prototype</small></span><span class="type">Software</span><time>2024–25</time></summary>
+<div class="more"><p>I designed a multi-page web prototype for an urban drone delivery concept, with a sign-in flow and operations dashboard.</p><a href="https://github.com/aadams2006/Delivery-Startup">Code</a></div>
+</details>
+<details data-category="Software">
+<summary><svg data-icon="chart" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Opulus</strong><small>Headstarter · Personal finance</small></span><span class="type">Software</span><time>2024</time></summary>
+<div class="more"><p>I built a browser-based financial workspace with an expense tracker, summaries and a savings timeline calculator. The demo stores scenarios locally.</p><a href="https://github.com/aadams2006/Headstart-Finance-Proj">Workspace</a><a href="https://github.com/aadams2006/opulus">Early prototype</a></div>
+</details>
+<details data-category="Software">
+<summary><svg data-icon="chip" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>SupportSage</strong><small>Headstarter · Chat interface</small></span><span class="type">Software</span><time>2024</time></summary>
+<div class="more"><p>I built a customer support chat prototype with a dashboard, conversation history and settings.</p><a href="https://github.com/aadams2006/AI-customer-support">Code</a></div>
+</details>
+<details data-category="Software">
+<summary><svg data-icon="dots" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Pantry Tracker</strong><small>Inventory management · JavaScript</small></span><span class="type">Software</span><time>2024</time></summary>
+<div class="more"><p>I built a pantry inventory interface that organizes food by category and highlights approaching expiration dates.</p><a href="https://github.com/aadams2006/pantry-tracker">Code</a></div>
+</details>
+<details data-category="Software">
+<summary><svg data-icon="chip" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Campus mental health resources</strong><small>Pitt · First-year engineering</small></span><span class="type">Software</span><time>2024</time></summary>
+<div class="more"><p>I prototyped a campus resource directory, calendar and student profile in one interface for a first-year engineering project.</p><a href="https://github.com/aadams2006/ENG11-App">Code</a></div>
+</details>
+<details data-category="Quant">
+<summary><svg data-icon="chart" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Systematic trading algorithms</strong><small>QuantConnect · Backtesting</small></span><span class="type">Quant</span><time>2023</time></summary>
+<div class="more"><p>I started exploring systematic trading in high school. I backtested momentum and statistical arbitrage strategies on historical prices and experimented with trailing stops to manage risk.</p></div>
+</details>
+<details data-category="Research">
+<summary><svg data-icon="wave" viewBox="0 0 90 60" aria-hidden="true"></svg><span><strong>Radar scattering</strong><small>Sleepy Hollow High School · Electromagnetic simulation</small></span><span class="type">Research</span><time>2022–23</time></summary>
+<div class="more"><p>My early independent research used electromagnetic simulation to study radar absorption and aircraft radar cross-section. It was my introduction to asking engineering questions through computation.</p></div>
+</details>
+</section><section id="experience"><h2><span class="num">02</span>Experience</h2>
+<div class="job"><time>Aug 2025 – Present</time><h3>Carnegie Mellon University<small>Undergraduate researcher · Dickey Group</small></h3><p>I use electron microscopy and graph learning to study local structure in ferroelectric materials.</p></div>
+<div class="job"><time>Aug 2025 – Present</time><h3>University of Pittsburgh<small>Undergraduate researcher · Lei Li lab</small></h3><p>I make polymer films by dip coating and test how well models predict thickness under new process conditions.</p></div>
+<div class="job"><time>Summer 2026</time><h3>New Jersey Institute of Technology<small>Machine learning intern · NSF REU</small></h3><p>I modeled lattice stiffness from geometry and built an interactive tool for exploring model predictions.</p></div>
+<div class="job"><time>Aug – Sep 2025</time><h3>Limex<small>Quantitative trading intern</small></h3><p>I wrote asynchronous Python systems to test strategies and track trades in a simulated market.</p></div>
+<div class="job"><time>Summer 2025</time><h3>North Dakota State University<small>Research intern · NSF REU AI SUSTEIN</small></h3><p>I worked on composite materials prediction and defect detection, earning first place for my research poster.</p></div>
+<div class="job"><time>Sep 2024 – Jul 2025</time><h3>University of Pittsburgh<small>Undergraduate researcher · Jacobs lab</small></h3><p>I analyzed atomic force microscopy data to study contact mechanics and adhesion.</p></div>
+<div class="job"><time>Jul – Sep 2024</time><h3>Headstarter AI<small>Software engineering fellow</small></h3><p>I led a team of fellows and built web applications with Next.js, OpenAI and Pinecone.</p></div>
+<div class="job"><time>May – Aug 2024</time><h3>SuperTutor<small>Web development intern</small></h3><p>I developed React components and worked on full-stack improvements to the tutoring platform.</p></div>
+</section>
+<section id="writing"><h2><span class="num">03</span>Writing</h2>
+<article class="paper" id="ngs"><div class="meta">Equity research · December 2026</div>
+<h3>Contracted horsepower and the cost of growth</h3>
+<p>Counting compressors treats every machine as interchangeable. At Natural Gas Services Group, the legacy fleet added 67,090 rented horsepower in a year with a net increase of only 17 rented units. Measuring growth in horsepower changes the question I’d ask about the next dollar the company spends. Will the rent on additional capacity cover its financing cost and earn more than the interest saved by retiring debt?</p></article>
+<article class="paper"><div class="meta">arXiv preprint · May 2025</div>
+<h3>Comparing the Moore-Penrose Pseudoinverse and Gradient Descent for Solving Linear Regression Problems: A Performance Analysis</h3>
+<a href="https://arxiv.org/abs/2505.23552">Read preprint</a><a href="https://github.com/aadams2006/Moore-Pinv-Gd">Code</a></article>
+</section>
+<section id="contact"><h2><span class="num">04</span>Get in touch</h2>
+<p>I’m from Sleepy Hollow, New York. I’m looking for a summer 2027 internship in quantitative research, machine learning or software engineering, ideally in New York City.</p>
+<div class="links"><a href="mailto:asa298@pitt.edu">asa298@pitt.edu</a><a href="https://github.com/aadams2006">GitHub</a><a href="https://www.linkedin.com/in/alexsadams">LinkedIn</a></div></section>
+</main>
+<footer><span>© 2026 Alexander Adams</span><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Résumé">
+<div class="bar"><button class="resume" onclick="window.print()">Print / Save PDF</button><button class="close" aria-label="Close résumé" onclick="this.closest('dialog').close()">×</button></div>
+<h2>Alexander Adams</h2>
+<p>asa298@pitt.edu · github.com/aadams2006 · linkedin.com/in/alexsadams</p>
+<h3>Education</h3><p><b>University of Pittsburgh</b> · Expected spring 2028<br>BS Mechanical Engineering · BS Applied Mathematics · Physics minor</p>
+<h3>Experience</h3>
+<p><b>Carnegie Mellon University</b> · Undergraduate researcher · Aug 2025 – Present<br>I use electron microscopy and graph learning to study local structure in ferroelectric materials.</p>
+<p><b>University of Pittsburgh</b> · Undergraduate researcher · Aug 2025 – Present<br>I make polymer films by dip coating and test how well models predict thickness under new process conditions.</p>
+<p><b>New Jersey Institute of Technology</b> · Machine learning intern · Summer 2026<br>I modeled lattice stiffness from geometry and built an interactive tool for exploring model predictions.</p>
+<p><b>Limex</b> · Quantitative trading intern · Aug – Sep 2025<br>I wrote asynchronous Python systems to test strategies and track trades in a simulated market.</p>
+<p><b>North Dakota State University</b> · Research intern · Summer 2025<br>I worked on composite materials prediction and defect detection, earning first place for my research poster.</p>
+<p><b>University of Pittsburgh</b> · Undergraduate researcher · Sep 2024 – Jul 2025<br>I analyzed atomic force microscopy data to study contact mechanics and adhesion.</p>
+<p><b>Headstarter AI</b> · Software engineering fellow · Jul – Sep 2024<br>I led a team of fellows and built web applications with Next.js, OpenAI and Pinecone.</p>
+<p><b>SuperTutor</b> · Web development intern · May – Aug 2024<br>I developed React components and worked on full-stack improvements to the tutoring platform.</p>
+<h3>Selected work</h3>
+<p><b>FPGA statistical arbitrage engine</b> · Verified fixed-point RTL against Python over 2,000 simulated events. Signal latency measured 2–10 cycles in simulation.</p>
+<p><b>HRT macro placement</b> · Produced legal chip layouts on 18 benchmarks and beat simulated annealing on 11.</p>
+<p><b>SOAR Rocketry</b> · Modeled thrust curves in BurnSim and supported motor fabrication.</p>
+<p><b>Preprint</b> · Linear regression with the Moore–Penrose pseudoinverse and gradient descent, arXiv:2505.23552 (2025).</p>
+<h3>Tools</h3><p>Python, C++, C, MATLAB, JavaScript, SystemVerilog, NumPy, pandas, PyTorch, scikit-learn, Linux, Git</p>
+</dialog>
+<script>
+const ink='#252b28',orange='#e9501b',paper='#faf9f3'
+const range=n=>Array.from({length:n},(_,i)=>i)
+const path=(pts,fill='none',stroke=ink,width=1,attr='')=>
+ '<path d="M'+pts.map(p=>p.map(x=>x.toFixed(2)).join(',')).join('L')+(fill==='none'?'':'Z')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" '+attr+'/>'
+const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-family="Courier New,monospace" font-size="13" fill="'+ink+'">'+t+'</text>'
+const line=(a,b)=>path([a,b],'none',ink,.8,'stroke-dasharray="5 4"')
+const dot=([x,y],r=3,c=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+// Clip the sheet by the bisector of each pair of seed points.
+function cells(){
+ let seed=54
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647
+ const sites=range(35).map(i=>[i%7+.15+.7*rand(),Math.floor(i/7)+.1+.8*rand()])
+ return sites.map(([x,y])=>{
+ let poly=[[0,0],[7,0],[7,5],[0,5]]
+ for(const [u,v] of sites){
+ const dist=([a,b])=>(a-(x+u)/2)*(u-x)+(b-(y+v)/2)*(v-y)
+ poly=poly.flatMap((p,i)=>{
+ const q=poly[(i+1)%poly.length],a=dist(p),b=dist(q)
+ const out=a<=0?[p]:[]
+ if((a<=0)!=(b<=0))out.push(p.map((v,k)=>v+(q[k]-v)*a/(a-b)))
+ return out
+ })
+ }
+ return poly
+ })
+}
+const polygons=cells()
+function lattice(){
+ const proj=([x,y],z=0)=>[254+42*x-42*y,39+22*x+22*y+z]
+ const rect=[[0,0],[7,0],[7,5],[0,5]]
+ let s='<defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#172018" stroke-width=".65"/></pattern></defs>'
+ const side=(a,b,h)=>[a,b,[b[0],b[1]+h],[a[0],a[1]+h]]
+ const corners=rect.map(p=>proj(p))
+ s+=path(side(corners[1],corners[2],50),'#b4b6ab')+path(side(corners[2],corners[3],50),'#e3e2d8')+path(side(corners[1],corners[2],50),'url(#hatch)')
+ s+=path(corners,paper,ink,1.5)
+ polygons.forEach((poly,i)=>{
+ const hot=[10,11,17,18,24].includes(i)
+ const avg=k=>poly.reduce((a,p)=>a+p[k],0)/poly.length
+ const hole=poly.map(p=>proj(p.map((v,k)=>v*.84+.16*avg(k))))
+ s+='<clipPath id="hole'+i+'">'+path(hole,'white')+'</clipPath><g clip-path="url(#hole'+i+')">'
+ s+=path(hole,hot?orange:'#dddcd3')
+ hole.forEach((p,j)=>{
+ const q=hole[(j+1)%hole.length]
+ if(q[0]<p[0])return
+ const face=side(p,q,50),dark=q[1]>p[1]
+ s+=path(face,hot?(dark?'#ff6b27':'#ca3812'):(dark?'#e5e3d9':'#aaada4'),ink,.85)
+ if(!dark)s+=path(face,'url(#hatch)',ink,.6)
+ })
+ s+='</g>'+path([...hole,hole[0]],'none',ink,1.1)
+ })
+ s+=line([254,39],[254,9])+line([548,193],[584,174])+line([44,149],[16,134])
+ s+=path([[274,25],[565,177]])+path([[28,135],[233,27]])
+ for(const [x,y] of [[274,25],[565,177],[28,135],[233,27]])s+=path([[x-4,y+5],[x+4,y-5]])
+ s+=label(425,88,'L')+label(115,73,'W')
+ s+=path([[48,308],[48,355],[90,377]])+path([[48,355],[13,375]])+label(44,300,'z')+label(95,384,'x')+label(1,384,'y')
+ return s+dot(proj([4.4,2.4]),4,orange)+path([proj([4.4,2.4]),[448,318],[550,318]],'none',orange,1.5)+label(454,310,'Cell walls')
+}
+function signal(){
+ let s=path([[44,55],[44,355],[565,355]])+label(470,380,'Event →')+label(20,37,'z-score')
+ for(let k of [-1,0,1])s+=line([44,202+k*98],[565,202+k*98])+label(17,207+k*98,String(-k*2))
+ const pts=range(201).map(i=>[44+i*2.6,202+75*Math.sin(i*.091)+43*Math.sin(i*.23)+16*Math.sin(i*1.7)])
+ return s+path(pts,'none',ink,2)+pts.filter(p=>Math.abs(p[1]-202)>98).map(p=>dot(p,3,orange)).join('')
+}
+function frontier(){
+ const curve=x=>500-Math.sqrt(x-90)*20
+ let s=path([[55,40],[55,355],[565,355]])+label(460,380,'Volatility')+label(20,26,'Return')
+ for(let i=0;i<650;i++){
+ const x=150+(i*151%391),y=curve(x)+((i*73)%131)/131*(354-curve(x))
+ s+=dot([x,y],1.7,'#717772')
+ }
+ return s+path(range(396).map(i=>[145+i,curve(145+i)]),'none',orange,3)+dot([300,curve(300)],6)+label(130,169,'Efficient frontier')
+}
+let current=0
+function draw(step){
+ current=(current+step+3)%3
+ document.querySelector('#plot').innerHTML=[lattice,signal,frontier][current]()
+ document.querySelector('#caption').innerHTML='<span class="accent">FIG. 0'+(current+1)+'</span> &nbsp;'+['Voronoi lattice','Spread z-score · illustrative','Portfolio frontier · illustrative'][current]
+}
+draw(0)
+document.querySelectorAll('[data-icon]').forEach(el=>{
+ const icon=el.dataset.icon
+ let s=''
+ if(icon==='cell')s=polygons.map((p,i)=>path(p.map(([x,y])=>[6+11*x,3+10.8*y]),i===17?orange:paper,ink,.8)).join('')
+ if(icon==='chip'){
+ s=path([[24,9],[66,9],[66,51],[24,51]],paper)+path([[31,16],[59,16],[59,44],[31,44]],orange)
+ for(let i=0;i<7;i++)for(let a of [0,1])s+=path([[15+51*a,12+i*6],[24+51*a,12+i*6]])+path([[27+i*6,1+50*a],[27+i*6,9+50*a]])
+ }
+ if(icon==='chart')s=range(10).map(i=>{let x=7+i*8,y=42-i*3+7*Math.sin(i*2);return path([[x,y-12],[x,y+12]])+path([[x-2,y-5],[x+2,y-5],[x+2,y+5],[x-2,y+5]],i%3?ink:orange)}).join('')
+ if(icon==='dots')s=range(40).map(i=>dot([9+i%8*10+3*Math.sin(i),8+11*Math.floor(i/8)+2*Math.cos(i)],2.6,i%8+Math.floor(i/8)>6?orange:ink)).join('')
+ if(icon==='wave')s=range(8).map(i=>path(range(77).map(x=>[7+x,14+4*i+11*Math.sin(x*.09+i*.23)]),'none',i===3?orange:ink)).join('')
+ el.innerHTML=s
+})
+const items=[...document.querySelectorAll('details')]
+for(const name of ['All','Research','Quant','Engineering','Software']){
+ const b=document.createElement('button')
+ b.textContent=name
+ b.setAttribute('aria-pressed',name==='All')
+ b.onclick=()=>{
+ for(const el of b.parentNode.children)el.setAttribute('aria-pressed',el===b)
+ for(const item of items)item.hidden=name!=='All'&&name!==item.dataset.category
+ }
+ document.querySelector('.filters').append(b)
+}
+</script>
+</body>
+</html>
