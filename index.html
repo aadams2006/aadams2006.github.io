@@ -123,9 +123,22 @@ footer{font-size:11px}
  @keyframes unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
  @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 }
+#plot{cursor:crosshair;touch-action:pan-y}
+#probe{pointer-events:none}
+#measure{display:block;margin:5px 5% 0;min-height:2.8em;font:12px/1.4 var(--mono);color:var(--muted)}
+#measure b{color:var(--red)}
+.scale{position:fixed;right:12px;top:12vh;height:76vh;width:17px;pointer-events:none;border-right:1px solid var(--line);
+ background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 10%) right/100% 100% no-repeat,
+ repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 2%) right/40% 100% no-repeat}
+.scale span{position:absolute;right:0;transform:translateY(-50%);display:flex;align-items:center;gap:5px;color:var(--red);font:11px var(--mono)}
+.scale span:after{content:"";width:17px;height:2px;background:currentColor}
+@media(max-width:1199px){.scale{right:4px;width:10px}.scale span{font-size:0;gap:0}.scale span:after{width:12px}}
+@media(max-width:740px){#measure{margin-inline:0;font-size:11px}.scale{width:4px;right:0}.scale span:after{width:7px}}
+@media print{.scale{display:none}}
 </style>
 </head>
 <body id="top">
+<div class="scale" aria-hidden="true"><span id="depth">0%</span></div>
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <a class="logo" href="#top" aria-label="Alex Adams home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
@@ -144,7 +157,7 @@ footer{font-size:11px}
 <div class="links"><a href="mailto:asa298@pitt.edu">Email</a><a href="https://github.com/aadams2006">GitHub</a><a href="https://www.linkedin.com/in/alexsadams">LinkedIn</a></div>
 </div>
 <figure>
-<svg id="plot" viewBox="0 0 600 420" role="img" aria-labelledby="caption"></svg>
+<svg id="plot" tabindex="0" aria-describedby="measure" viewBox="0 0 600 420" role="img" aria-labelledby="caption"></svg>
 <figcaption><span id="caption" aria-live="polite"></span><span class="switch"><button aria-label="Previous figure" onclick="draw(-1)">←</button><button aria-label="Next figure" onclick="draw(1)">→</button></span></figcaption>
 <div class="controls">
 <label for="parameter">Disorder</label>
@@ -152,6 +165,7 @@ footer{font-size:11px}
 <output for="parameter" id="reading">80%</output>
 <button type="button" id="restore" aria-label="Reset current figure">Reset</button>
 </div>
+<div id="measure"></div>
 </figure>
 </div>
 <section id="projects">
@@ -312,6 +326,59 @@ function cells(disorder=80){
  })
 }
 const polygons=cells()
+const plot=document.querySelector('#plot')
+const measure=document.querySelector('#measure')
+const hint='Point or tap to inspect · Arrow keys to step'
+let samples=[]
+let index=-1
+function inspect(i){
+ index=i
+ const overlay=document.querySelector('#probe')
+ if(i<0){
+  overlay.innerHTML=''
+  measure.textContent=hint
+  return
+ }
+ const {x,y,outline,info}=samples[i]
+ const guide=(a,b)=>path([a,b],'none',ink,1.2,'stroke-dasharray="4 4"')
+ overlay.innerHTML=(outline?path(outline,'#ffab4833',orange,3):'')+
+  guide([x,30],[x,368])+guide([28,y],[570,y])+
+  '<circle cx="'+x+'" cy="'+y+'" r="7" fill="white" stroke="'+ink+'" stroke-width="2"/>'+dot([x,y],4,orange)
+ measure.innerHTML=info
+}
+function sampleAt(x,y){
+ if(current===0){
+  // Each projected Voronoi cell is convex. Check the side of each edge.
+  return samples.findIndex(({outline})=>outline.every(([a,b],j)=>{
+   const [c,d]=outline[(j+1)%outline.length]
+   return (c-a)*(y-b)-(d-b)*(x-a)>=-0.001
+  }))
+ }
+ if(y<25||y>375||x<samples[0].x-8||x>samples[samples.length-1].x+8)return -1
+ return samples.reduce((best,p,i)=>Math.abs(p.x-x)<Math.abs(samples[best].x-x)?i:best,0)
+}
+function point(event){
+ const matrix=plot.getScreenCTM()
+ if(!matrix)return
+ const p=new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse())
+ const i=sampleAt(p.x,p.y)
+ if(i!==index)inspect(i)
+}
+plot.onpointermove=e=>{if(e.pointerType!=='touch')point(e)}
+plot.onclick=point
+plot.onkeydown=e=>{
+ if(e.key==='Escape'){inspect(-1);return}
+ const dir={ArrowLeft:-1,ArrowRight:1,ArrowDown:current?1:7,ArrowUp:current?-1:-7}[e.key]
+ if(!dir)return
+ e.preventDefault()
+ inspect(index<0?0:Math.max(0,Math.min(samples.length-1,index+dir)))
+}
+function area(poly){
+ return Math.abs(poly.reduce((sum,[x,y],i)=>{
+  const [a,b]=poly[(i+1)%poly.length]
+  return sum+x*b-y*a
+ },0))/2
+}
 function lattice(value){
  const proj=([x,y],z=0)=>[254+42*x-42*y,39+22*x+22*y+z]
  const rect=[[0,0],[7,0],[7,5],[0,5]]
@@ -323,6 +390,8 @@ function lattice(value){
  cells(value).forEach((poly,i)=>{
  const hot=[10,11,17,18,24].includes(i)
  const avg=k=>poly.reduce((a,p)=>a+p[k],0)/poly.length
+ const [x,y]=proj([avg(0),avg(1)])
+ samples.push({x,y,outline:poly.map(p=>proj(p)),info:'<b>Cell '+(i+1)+'</b> · Area '+area(poly).toFixed(2)+' × mean · '+(area(poly)*100/35).toFixed(2)+'% of sheet'})
  const hole=poly.map(p=>proj(p.map((v,k)=>v*.84+.16*avg(k))))
  const delay=100+Math.round((avg(0)+avg(1))*55)
  s+='<g style="--delay:'+delay+'ms"><g class="walls"><clipPath id="hole'+i+'">'+path(hole,'white')+'</clipPath><g clip-path="url(#hole'+i+')">'
@@ -348,6 +417,10 @@ function signal(threshold){
  let s=path([[44,55],[44,355],[565,355]])+label(470,380,'Event →')+label(20,37,'z-score')
  for(let k of [-1,0,1])s+=line([44,202+k*gap],[565,202+k*gap])+label(6,207+k*gap,String(Number((-k*threshold).toFixed(1))))
  const pts=range(201).map(i=>[44+i*2.6,202+75*Math.sin(i*.091)+43*Math.sin(i*.23)+16*Math.sin(i*1.7)])
+ samples=pts.map(([x,y],i)=>{
+  const z=(202-y)/49
+  return {x,y,info:'<b>Event '+(i+1)+'</b> · z = '+z.toFixed(2)+' · '+(Math.abs(z)>threshold?'Outside':'Inside')+' ±'+threshold+'σ'}
+ })
  return s+path(pts,'none',ink,2)+pts.filter(p=>Math.abs(p[1]-202)>gap).map(p=>dot(p,3,orange)).join('')
 }
 function frontier(position){
@@ -358,6 +431,11 @@ function frontier(position){
  const x=150+(i*151%391),y=curve(x)+((i*73)%131)/131*(354-curve(x))
  s+=dot([x,y],1.7,'#717772')
  }
+ samples=range(101).map(i=>{
+  const x=145+3.95*i
+  const delta=i-position
+  return {x,y:curve(x),info:'<b>Curve '+i+'%</b> · '+(delta===0?'At selection':Math.abs(delta)+' points '+(delta>0?'above':'below')+' slider position')+' · Slope '+(10/Math.sqrt(x-90)).toFixed(2)+' (plot units)'}
+ })
  return s+path(range(396).map(i=>[145+i,curve(145+i)]),'none',orange,3)+line([selected,355],[selected,curve(selected)])+dot([selected,curve(selected)],6)+label(130,169,'Efficient frontier')
 }
 const settings=[
@@ -374,7 +452,9 @@ function renderFigure(){
  const value=values[current]
  reading.textContent=value+config.unit
  slider.setAttribute('aria-valuetext',reading.textContent)
- document.querySelector('#plot').innerHTML=config.render(value)
+ samples=[]
+ plot.innerHTML=config.render(value)+'<g id="probe"></g>'
+ inspect(index)
 }
 let frame
 slider.oninput=()=>{
@@ -385,10 +465,12 @@ slider.oninput=()=>{
 }
 document.querySelector('#restore').onclick=()=>{
  finishDraft()
+ index=-1
  slider.value=values[current]=settings[current].initial
  renderFigure()
 }
 function draw(direction){
+ index=-1
  if(direction) finishDraft()
  current=(current+direction+3)%3
  const {name,min,max,step}=settings[current]
@@ -448,6 +530,19 @@ for(const name of ['All','Research','Quant','Engineering','Software']){
  }
  document.querySelector('.filters').append(b)
 }
+// The edge scale tracks page depth even when the project list changes height.
+const depth=document.querySelector('#depth')
+function updateDepth(){
+ const length=document.documentElement.scrollHeight-window.innerHeight
+ const percent=length>0?Math.max(0,Math.min(100,100*window.scrollY/length)):0
+ depth.style.top=percent+'%'
+ const text=Math.round(percent)+'%'
+ if(depth.textContent!==text)depth.textContent=text
+}
+window.addEventListener('scroll',updateDepth,{passive:true})
+window.addEventListener('resize',updateDepth)
+if('ResizeObserver' in window)new ResizeObserver(updateDepth).observe(document.body)
+updateDepth()
 </script>
 </body>
 </html>
