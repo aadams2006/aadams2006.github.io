@@ -100,6 +100,29 @@ summary:after{grid-column:3;grid-row:1/3}.type{font-size:10px;grid-column:2}summ
 footer{font-size:11px}
 }
 @media(max-width:540px){nav{font-size:12px;gap:9px;justify-content:end}header{gap:8px}.logo svg{width:36px}nav a[href="#contact"]{display:none}summary span{min-width:0;overflow-wrap:anywhere}.filters button{font-size:11px;padding:7px 4px}.meta{font-size:11px}}
+/* A drafting pass across the page, with no blocking overlay. */
+.controls{margin:9px 5% 0;display:flex;align-items:center;gap:12px;font:13px var(--mono)}
+.controls input{min-width:50px;flex:1;accent-color:var(--red);cursor:ew-resize;height:28px;margin:0}
+.controls output{color:var(--red);min-width:5ch;text-align:right}
+.controls button{font:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:740px){.controls{margin-inline:0;gap:7px;font-size:11px}}
+@media (prefers-reduced-motion:no-preference){
+ .drafting body:before{animation:unroll 1.1s ease-out}
+ .drafting header{position:relative;border-color:transparent}
+ .drafting header:after{content:"";position:absolute;bottom:-1px;width:100%;height:1px;background:var(--ink);transform-origin:left;animation:rule .85s ease-out}
+ .drafting nav,.drafting .hero>div>*,.drafting figcaption,.drafting .controls,.drafting #projects .bar{animation:enter .55s cubic-bezier(.2,.8,.3,1) backwards}
+ .drafting .hero .meta{animation-delay:.08s}
+ .drafting .hero h1{animation-delay:.16s}
+ .drafting .intro{animation-delay:.27s}
+ .drafting .hero .links{animation-delay:.36s}
+ .drafting figcaption,.drafting .controls{animation-delay:.52s}
+ .drafting #projects .bar{animation-delay:.62s}
+ .drafting :focus-within:is(nav,.links,.controls,figcaption,.bar){animation:none}
+ .arrive:not(:focus-within){animation:enter .45s var(--stagger,0ms) backwards}
+ @keyframes rule{from{transform:scaleX(0)}}
+ @keyframes unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes enter{from{opacity:0;transform:translateY(12px)}}
+}
 </style>
 </head>
 <body id="top">
@@ -123,6 +146,12 @@ footer{font-size:11px}
 <figure>
 <svg id="plot" viewBox="0 0 600 420" role="img" aria-labelledby="caption"></svg>
 <figcaption><span id="caption" aria-live="polite"></span><span class="switch"><button aria-label="Previous figure" onclick="draw(-1)">←</button><button aria-label="Next figure" onclick="draw(1)">→</button></span></figcaption>
+<div class="controls">
+<label for="parameter">Disorder</label>
+<input id="parameter" type="range" min="0" max="100" value="80">
+<output for="parameter" id="reading">80%</output>
+<button type="button" id="restore" aria-label="Reset current figure">Reset</button>
+</div>
 </figure>
 </div>
 <section id="projects">
@@ -263,10 +292,11 @@ const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-family="Courier New,monospa
 const line=(a,b)=>path([a,b],'none',ink,.8,'stroke-dasharray="5 4"')
 const dot=([x,y],r=3,c=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
 // Clip the sheet by the bisector of each pair of seed points.
-function cells(){
+function cells(disorder=80){
  let seed=54
  const rand=()=> (seed=seed*16807%2147483647)/2147483647
- const sites=range(35).map(i=>[i%7+.15+.7*rand(),Math.floor(i/7)+.1+.8*rand()])
+ const offset=()=>.5+(rand()-.5)*disorder*.01
+ const sites=range(35).map(i=>[i%7+offset(),Math.floor(i/7)+offset()])
  return sites.map(([x,y])=>{
  let poly=[[0,0],[7,0],[7,5],[0,5]]
  for(const [u,v] of sites){
@@ -282,7 +312,7 @@ function cells(){
  })
 }
 const polygons=cells()
-function lattice(){
+function lattice(value){
  const proj=([x,y],z=0)=>[254+42*x-42*y,39+22*x+22*y+z]
  const rect=[[0,0],[7,0],[7,5],[0,5]]
  let s='<defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#172018" stroke-width=".65"/></pattern></defs>'
@@ -290,7 +320,7 @@ function lattice(){
  const corners=rect.map(p=>proj(p))
  s+=path(side(corners[1],corners[2],50),'#b4b6ab')+path(side(corners[2],corners[3],50),'#e3e2d8')+path(side(corners[1],corners[2],50),'url(#hatch)')
  s+=path(corners,paper,ink,1.5)
- polygons.forEach((poly,i)=>{
+ cells(value).forEach((poly,i)=>{
  const hot=[10,11,17,18,24].includes(i)
  const avg=k=>poly.reduce((a,p)=>a+p[k],0)/poly.length
  const hole=poly.map(p=>proj(p.map((v,k)=>v*.84+.16*avg(k))))
@@ -313,36 +343,84 @@ function lattice(){
  s+=path([[48,308],[48,355],[90,377]])+path([[48,355],[13,375]])+label(44,300,'z')+label(95,384,'x')+label(1,384,'y')
  return s+dot(proj([4.4,2.4]),4,orange)+path([proj([4.4,2.4]),[448,318],[550,318]],'none',orange,1.5,'class="leader" pathLength="1"')+'<g class="annotation">'+label(454,310,'Cell walls')+'</g>'
 }
-function signal(){
+function signal(threshold){
+ const gap=49*threshold
  let s=path([[44,55],[44,355],[565,355]])+label(470,380,'Event →')+label(20,37,'z-score')
- for(let k of [-1,0,1])s+=line([44,202+k*98],[565,202+k*98])+label(17,207+k*98,String(-k*2))
+ for(let k of [-1,0,1])s+=line([44,202+k*gap],[565,202+k*gap])+label(6,207+k*gap,String(Number((-k*threshold).toFixed(1))))
  const pts=range(201).map(i=>[44+i*2.6,202+75*Math.sin(i*.091)+43*Math.sin(i*.23)+16*Math.sin(i*1.7)])
- return s+path(pts,'none',ink,2)+pts.filter(p=>Math.abs(p[1]-202)>98).map(p=>dot(p,3,orange)).join('')
+ return s+path(pts,'none',ink,2)+pts.filter(p=>Math.abs(p[1]-202)>gap).map(p=>dot(p,3,orange)).join('')
 }
-function frontier(){
+function frontier(position){
+ const selected=145+3.95*position
  const curve=x=>500-Math.sqrt(x-90)*20
  let s=path([[55,40],[55,355],[565,355]])+label(460,380,'Volatility')+label(20,26,'Return')
  for(let i=0;i<650;i++){
  const x=150+(i*151%391),y=curve(x)+((i*73)%131)/131*(354-curve(x))
  s+=dot([x,y],1.7,'#717772')
  }
- return s+path(range(396).map(i=>[145+i,curve(145+i)]),'none',orange,3)+dot([300,curve(300)],6)+label(130,169,'Efficient frontier')
+ return s+path(range(396).map(i=>[145+i,curve(145+i)]),'none',orange,3)+line([selected,355],[selected,curve(selected)])+dot([selected,curve(selected)],6)+label(130,169,'Efficient frontier')
 }
+const settings=[
+ {name:'Disorder',min:0,max:100,step:1,initial:80,unit:'%',render:lattice},
+ {name:'Threshold',min:.5,max:3,step:.1,initial:2,unit:'σ',render:signal},
+ {name:'Curve position',min:0,max:100,step:1,initial:39,unit:'%',render:frontier}
+]
+const values=settings.map(s=>s.initial)
+const slider=document.querySelector('#parameter')
+const reading=document.querySelector('#reading')
 let current=0
-function draw(step){
- if(step) finishDraft()
- current=(current+step+3)%3
- document.querySelector('#plot').innerHTML=[lattice,signal,frontier][current]()
+function renderFigure(){
+ const config=settings[current]
+ const value=values[current]
+ reading.textContent=value+config.unit
+ slider.setAttribute('aria-valuetext',reading.textContent)
+ document.querySelector('#plot').innerHTML=config.render(value)
+}
+let frame
+slider.oninput=()=>{
+ finishDraft()
+ values[current]=Number(slider.value)
+ cancelAnimationFrame(frame)
+ frame=requestAnimationFrame(renderFigure)
+}
+document.querySelector('#restore').onclick=()=>{
+ finishDraft()
+ slider.value=values[current]=settings[current].initial
+ renderFigure()
+}
+function draw(direction){
+ if(direction) finishDraft()
+ current=(current+direction+3)%3
+ const {name,min,max,step}=settings[current]
+ document.querySelector('label[for="parameter"]').textContent=name
+ Object.assign(slider,{min,max,step,value:values[current]})
+ renderFigure()
  document.querySelector('#caption').innerHTML='<span class="accent">FIG. 0'+(current+1)+'</span> &nbsp;'+['Voronoi lattice','Spread z-score · illustrative','Portfolio frontier · illustrative'][current]
 }
 // Play once per tab. The page stays interactive throughout.
 const root=document.documentElement
 function finishDraft(){root.classList.remove('drafting')}
 try{
- if(!location.hash && !sessionStorage.getItem('alpha-intro') && matchMedia('(prefers-reduced-motion: no-preference)').matches){
+ if(!location.hash && !sessionStorage.getItem('alpha-intro-v2') && matchMedia('(prefers-reduced-motion: no-preference)').matches){
   root.classList.add('drafting')
   setTimeout(finishDraft,1550)
-  sessionStorage.setItem('alpha-intro','seen')
+  // Observe only on first entry. Leave every row visible by default.
+  if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>{
+    let order=0
+    for(const entry of entries){
+     if(!entry.isIntersecting)continue
+     const row=entry.target
+     observer.unobserve(row)
+     const delay=(root.classList.contains('drafting') && scrollY===0?680:0)+Math.min(order++,4)*55
+     row.style.setProperty('--stagger',delay+'ms')
+     row.classList.add('arrive')
+     row.addEventListener('animationend',()=>row.classList.remove('arrive'),{once:true})
+    }
+   })
+   document.querySelectorAll('details,.job,.paper,section>h2,#contact p,#contact .links,footer').forEach(row=>observer.observe(row))
+  }
+  sessionStorage.setItem('alpha-intro-v2','seen')
  }
 }catch{ /* Storage may be disabled. */ }
 draw(0)
