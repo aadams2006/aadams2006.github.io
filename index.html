@@ -23,7 +23,19 @@ a:hover,button:hover,summary:hover strong{color:var(--red)}
 :focus-visible{outline:2px solid var(--red);outline-offset:4px}
 nav,.links{gap:28px;font-size:15px}
 .logo{display:flex;align-items:center;gap:13px;font:italic bold 32px var(--serif);letter-spacing:-3px}
-.logo svg{width:59px}
+.logo svg{width:51px;display:block}
+@media (prefers-reduced-motion:no-preference){
+ .drafting .alpha{animation:pen .65s ease-out both;stroke:var(--ink);stroke-width:.9;stroke-dasharray:1}
+ .drafting .power{animation:exponent .38s .4s backwards;transform-box:fill-box;transform-origin:center}
+ .drafting .rim{stroke-dasharray:1;animation:trace .4s var(--delay) backwards}
+ .drafting .walls{animation:shade .32s calc(var(--delay) + .24s) backwards}
+ .drafting .leader{stroke-dasharray:1;animation:trace .35s 1s backwards}
+ .drafting .annotation{animation:shade .25s 1.23s backwards}
+ @keyframes pen{0%{stroke-dashoffset:1;fill-opacity:0}65%{fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:0}}
+ @keyframes exponent{from{opacity:0;transform:translate(-5px,8px) scale(.45)}}
+ @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes shade{from{opacity:0}to{opacity:1}}
+}
 .resume{border:1px solid;padding:7px 14px}
 .hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:55px 0 62px}
 h1,h2,h3,p,figure{margin:0}
@@ -93,7 +105,11 @@ footer{font-size:11px}
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header>
-<a class="logo" href="#top" aria-label="Alex Adams home"><svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M2 36 21 5l18 31H2M24 36 43 5l18 31H24"/><path d="M4 26h55" stroke="#d94c1a" stroke-width="2"/></svg></a>
+<a class="logo" href="#top" aria-label="Alex Adams home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+
+<path class="alpha" pathLength="1" fill="#202422" fill-rule="evenodd" d="M34 19h7c-2 8-5 15-9 21 1 7 3 10 8 7l1 6c-6 5-13 3-15-5-4 5-8 8-14 8C6 56 3 50 3 43c0-12 8-25 19-25 6 0 9 4 10 10Zm-9 20c-1-8-2-14-6-14-5 0-9 10-9 18 0 4 2 6 5 6 4 0 7-5 10-10Z"/>
+<path class="power" transform="translate(2 -1)" fill="#c3421a" d="M43 11C44 2 60 1 60 11c0 5-5 8-10 12h10v5H43v-5c5-5 11-8 11-12 0-3-5-3-6 1Z"/>
+</svg></a>
 <nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#contact">Contact</a><a class="resume" href="/resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in new tab)">Résumé ↗</a></nav>
 </header>
 <main id="main">
@@ -278,7 +294,8 @@ function lattice(){
  const hot=[10,11,17,18,24].includes(i)
  const avg=k=>poly.reduce((a,p)=>a+p[k],0)/poly.length
  const hole=poly.map(p=>proj(p.map((v,k)=>v*.84+.16*avg(k))))
- s+='<clipPath id="hole'+i+'">'+path(hole,'white')+'</clipPath><g clip-path="url(#hole'+i+')">'
+ const delay=100+Math.round((avg(0)+avg(1))*55)
+ s+='<g style="--delay:'+delay+'ms"><g class="walls"><clipPath id="hole'+i+'">'+path(hole,'white')+'</clipPath><g clip-path="url(#hole'+i+')">'
  s+=path(hole,hot?orange:'#dddcd3')
  hole.forEach((p,j)=>{
  const q=hole[(j+1)%hole.length]
@@ -287,14 +304,14 @@ function lattice(){
  s+=path(face,hot?(dark?'#ff6b27':'#ca3812'):(dark?'#e5e3d9':'#aaada4'),ink,.85)
  if(!dark)s+=path(face,'url(#hatch)',ink,.6)
  })
- s+='</g>'+path([...hole,hole[0]],'none',ink,1.1)
+ s+='</g></g>'+path([...hole,hole[0]],'none',ink,1.1,'class="rim" pathLength="1"')+'</g>'
  })
  s+=line([254,39],[254,9])+line([548,193],[584,174])+line([44,149],[16,134])
  s+=path([[274,25],[565,177]])+path([[28,135],[233,27]])
  for(const [x,y] of [[274,25],[565,177],[28,135],[233,27]])s+=path([[x-4,y+5],[x+4,y-5]])
  s+=label(425,88,'L')+label(115,73,'W')
  s+=path([[48,308],[48,355],[90,377]])+path([[48,355],[13,375]])+label(44,300,'z')+label(95,384,'x')+label(1,384,'y')
- return s+dot(proj([4.4,2.4]),4,orange)+path([proj([4.4,2.4]),[448,318],[550,318]],'none',orange,1.5)+label(454,310,'Cell walls')
+ return s+dot(proj([4.4,2.4]),4,orange)+path([proj([4.4,2.4]),[448,318],[550,318]],'none',orange,1.5,'class="leader" pathLength="1"')+'<g class="annotation">'+label(454,310,'Cell walls')+'</g>'
 }
 function signal(){
  let s=path([[44,55],[44,355],[565,355]])+label(470,380,'Event →')+label(20,37,'z-score')
@@ -313,10 +330,21 @@ function frontier(){
 }
 let current=0
 function draw(step){
+ if(step) finishDraft()
  current=(current+step+3)%3
  document.querySelector('#plot').innerHTML=[lattice,signal,frontier][current]()
  document.querySelector('#caption').innerHTML='<span class="accent">FIG. 0'+(current+1)+'</span> &nbsp;'+['Voronoi lattice','Spread z-score · illustrative','Portfolio frontier · illustrative'][current]
 }
+// Play once per tab. The page stays interactive throughout.
+const root=document.documentElement
+function finishDraft(){root.classList.remove('drafting')}
+try{
+ if(!location.hash && !sessionStorage.getItem('alpha-intro') && matchMedia('(prefers-reduced-motion: no-preference)').matches){
+  root.classList.add('drafting')
+  setTimeout(finishDraft,1550)
+  sessionStorage.setItem('alpha-intro','seen')
+ }
+}catch{ /* Storage may be disabled. */ }
 draw(0)
 document.querySelectorAll('[data-icon]').forEach(el=>{
  const icon=el.dataset.icon
