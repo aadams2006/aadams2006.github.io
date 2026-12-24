@@ -25,8 +25,8 @@ nav,.links{gap:28px;font-size:15px}
 .logo{display:flex;align-items:center;gap:13px;font:italic bold 32px var(--serif);letter-spacing:-3px}
 .logo svg{width:51px;display:block}
 @media (prefers-reduced-motion:no-preference){
- .drafting .alpha{animation:pen .65s ease-out both;stroke:var(--ink);stroke-width:.9;stroke-dasharray:1}
- .drafting .power{animation:exponent .38s .4s backwards;transform-box:fill-box;transform-origin:center}
+ .drafting .logo .alpha{animation:pen .65s ease-out both;stroke:var(--ink);stroke-width:.9;stroke-dasharray:1}
+ .drafting .logo .power{animation:exponent .38s .4s backwards;transform-box:fill-box;transform-origin:center}
  .drafting .rim{stroke-dasharray:1;animation:trace .4s var(--delay) backwards}
  .drafting .walls{animation:shade .32s calc(var(--delay) + .24s) backwards}
  .drafting .leader{stroke-dasharray:1;animation:trace .35s 1s backwards}
@@ -135,9 +135,87 @@ footer{font-size:11px}
 @media(max-width:1199px){.scale{right:4px;width:10px}.scale span{font-size:0;gap:0}.scale span:after{width:12px}}
 @media(max-width:740px){#measure{margin-inline:0;font-size:11px}.scale{width:4px;right:0}.scale span:after{width:7px}}
 @media print{.scale{display:none}}
+/* Opening sequence: a forward pass ending at the site monogram. */
+#opening{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;color:var(--ink);background:var(--paper)}
+#opening::backdrop{background:var(--paper)}
+html:has(#opening[open]){overflow:hidden}
+#opening[open]{display:grid;place-items:center;background-image:linear-gradient(#4e654610 1px,transparent 1px),linear-gradient(90deg,#4e654610 1px,transparent 1px);background-size:25px 25px}
+.pass{width:min(83vw,115vh,720px)}
+.pass>svg{display:block;width:100%}
+.pass-title{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;font:clamp(10px,1.6vw,14px) var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.pass:after{content:"";display:block;height:2px;background:var(--red);transform-origin:left;animation:rule 1.75s linear both}
+#opening button{position:absolute;bottom:5vh;right:6vw;padding:12px;font:14px var(--mono)}
+#opening button:focus:not(:focus-visible){outline:none}
+#opening .wire{stroke:#b6b9ad;stroke-width:1.15}
+#opening .pulse{stroke:#d9501e;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:.16 1.1;animation:transmit .37s var(--t) ease-in-out both}
+#opening .unit{stroke:var(--ink);stroke-width:2;fill:var(--paper);animation:fire .47s var(--t) ease-out both}
+#opening .result{transform-origin:613px 168px;animation:solve .38s 1.18s backwards}
+#opening .pass{animation:depart .26s 1.78s forwards}
+@keyframes transmit{from{stroke-dashoffset:.17}to{stroke-dashoffset:-1.02}}
+@keyframes fire{0%{fill:var(--paper)}35%{fill:#e9501b;stroke:#e9501b}100%{fill:var(--ink)}}
+@keyframes solve{from{opacity:0;transform:scale(.65)}}
+@keyframes depart{to{opacity:0;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){#replay,#opening[open]{display:none}}
+@media print{#opening[open],#replay{display:none}}
 </style>
 </head>
 <body id="top">
+<dialog id="opening" aria-label="Neural network introduction">
+<div class="pass">
+<div class="pass-title"><span>Alexander Adams</span><span class="accent">Forward pass</span></div>
+<svg viewBox="0 0 680 336" aria-hidden="true">
+<g id="network"></g>
+<g class="result"><circle cx="613" cy="168" r="51" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
+<svg x="579" y="134" width="68" height="68"  aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+
+<path class="alpha" pathLength="1" fill="#202422" fill-rule="evenodd" d="M34 19h7c-2 8-5 15-9 21 1 7 3 10 8 7l1 6c-6 5-13 3-15-5-4 5-8 8-14 8C6 56 3 50 3 43c0-12 8-25 19-25 6 0 9 4 10 10Zm-9 20c-1-8-2-14-6-14-5 0-9 10-9 18 0 4 2 6 5 6 4 0 7-5 10-10Z"/>
+<path class="power" transform="translate(2 -1)" fill="#c3421a" d="M43 11C44 2 60 1 60 11c0 5-5 8-10 12h10v5H43v-5c5-5 11-8 11-12 0-3-5-3-6 1Z"/>
+</svg></g>
+</svg>
+</div>
+<button type="button" id="skip-intro">Skip intro →</button>
+</dialog>
+<script id="opening-script">
+(()=>{
+ const modal=document.getElementById('opening')
+ const motion=matchMedia('(prefers-reduced-motion: no-preference)')
+ const key='alpha-forward-v1'
+ let timer
+ function finish(){
+  clearTimeout(timer)
+  if(modal.open)modal.close()
+ }
+ function play(){
+  if(!motion.matches||modal.open||!modal.showModal)return
+  const layers=[4,6,5,3,1].map((n,k)=>Array.from({length:n},(_,j)=>
+   [k===4?562:38+140*k,168+(j-(n-1)/2)*51]))
+  let edges='',nodes=''
+  layers.slice(0,-1).forEach((layer,k)=>layer.forEach(([x,y],i)=>{
+   const start=80+280*k+i*14
+   nodes+='<circle class="unit" cx="'+x+'" cy="'+y+'" r="10" style="--t:'+start+'ms"/>'
+   layers[k+1].forEach(([u,v],j)=>{
+    const d='M'+x+' '+y+'L'+u+' '+v
+    edges+='<path class="wire" d="'+d+'"/>'
+    if((i+j)%3!==1||k===3)edges+='<path class="pulse" pathLength="1" d="'+d+'" style="--t:'+(start+16*j)+'ms"/>'
+   })
+  }))
+  document.getElementById('network').innerHTML=edges+nodes
+  modal.showModal()
+  timer=setTimeout(finish,2040)
+ }
+ modal.oncancel=()=>clearTimeout(timer)
+ document.getElementById('skip-intro').onclick=finish
+ motion.addEventListener?.('change',finish)
+ window.addEventListener('pagehide',finish)
+ document.addEventListener('DOMContentLoaded',()=>{document.getElementById('replay').onclick=play})
+ try{
+  if(!location.hash && motion.matches && !sessionStorage.getItem(key)){
+   play()
+   if(modal.open)sessionStorage.setItem(key,'seen')
+  }
+ }catch{ /* If storage is unavailable, leave the page accessible. */ }
+})()
+</script>
 <div class="scale" aria-hidden="true"><span id="depth">0%</span></div>
 <a class="skip" href="#main">Skip to content</a>
 <header>
@@ -296,7 +374,7 @@ footer{font-size:11px}
 <p>I’m from Sleepy Hollow, New York. I’m looking for a summer 2027 internship in quantitative research, machine learning or software engineering, ideally in New York City.</p>
 <div class="links"><a href="mailto:asa298@pitt.edu">asa298@pitt.edu</a><a href="https://github.com/aadams2006">GitHub</a><a href="https://www.linkedin.com/in/alexsadams">LinkedIn</a></div></section>
 </main>
-<footer><span>© 2026 Alexander Adams</span><a href="#top">Back to top ↑</a></footer>
+<footer><span>© 2026 Alexander Adams</span><button id="replay">Replay intro</button><a href="#top">Back to top ↑</a></footer>
 <script>
 const ink='#252b28',orange='#e9501b',paper='#faf9f3'
 const range=n=>Array.from({length:n},(_,i)=>i)
@@ -482,8 +560,9 @@ function draw(direction){
 // Play once per tab. The page stays interactive throughout.
 const root=document.documentElement
 function finishDraft(){root.classList.remove('drafting')}
-try{
- if(!location.hash && !sessionStorage.getItem('alpha-intro-v2') && matchMedia('(prefers-reduced-motion: no-preference)').matches){
+function beginDraft(){
+ try{
+ if(!location.hash && !sessionStorage.getItem('alpha-intro-v3') && matchMedia('(prefers-reduced-motion: no-preference)').matches){
   root.classList.add('drafting')
   setTimeout(finishDraft,1550)
   // Observe only on first entry. Leave every row visible by default.
@@ -502,10 +581,14 @@ try{
    })
    document.querySelectorAll('details,.job,.paper,section>h2,#contact p,#contact .links,footer').forEach(row=>observer.observe(row))
   }
-  sessionStorage.setItem('alpha-intro-v2','seen')
+  sessionStorage.setItem('alpha-intro-v3','seen')
  }
 }catch{ /* Storage may be disabled. */ }
+}
 draw(0)
+const opening=document.querySelector('#opening')
+if(opening.open)opening.addEventListener('close',beginDraft,{once:true})
+else beginDraft()
 document.querySelectorAll('[data-icon]').forEach(el=>{
  const icon=el.dataset.icon
  let s=''
